@@ -667,7 +667,7 @@
     var ICONS = {
       'index.html': ['home', 'Interview'],
       'learning.html': ['bulb', 'Learning'],
-      'ai-interview.html': ['spark', 'AI Prep'],
+      'index.html': ['spark', 'AI Prep'],
       'company-interview.html': ['building', 'Company']
     };
     var dock = D.createElement('nav');

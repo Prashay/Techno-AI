@@ -2,7 +2,7 @@
   "name": "Techno AI",
   "short_name": "Techno AI",
   "description": "AI Engineering curriculum, manuals, projects, skills, and interview preparation.",
-  "start_url": "ai-interview.html",
+  "start_url": "index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#100a1a",
