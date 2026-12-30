@@ -182,7 +182,7 @@
 
   function localLessonLink(sourcePath) {
     const found = app.catalog?.lessonIndex.find(lesson => lesson.sourcePath === sourcePath);
-    return found ? `aii-curriculum.html?phase=${encodeURIComponent(found.phase)}&lesson=${encodeURIComponent(found.id)}` : 'aii-curriculum.html';
+    return found ? `aii-curriculum?phase=${encodeURIComponent(found.phase)}&lesson=${encodeURIComponent(found.id)}` : 'aii-curriculum';
   }
 
   function renderHomeExtras() {
@@ -389,7 +389,7 @@
         const stageList = stages.map((stage, index) => `<li><span>${String(index + 1).padStart(2, '0')}</span><div><b>${escapeHtml(stage.title)}</b><p>${escapeHtml(stage.summary || '')}</p><small>${stage.hours ? `${stage.hours}h · ` : ''}${escapeHtml(stage.difficulty || 'core')}${stage.concepts?.length ? ` · ${escapeHtml(stage.concepts.join(' · '))}` : ''}</small></div></li>`).join('');
         const demoCommand = project.demo?.command ? (Array.isArray(project.demo.command) ? project.demo.command.join(' ') : project.demo.command) : '';
         const author = project.author?.name ? `<span class="aii-project-author">${escapeHtml(project.author.name)}${project.author.github ? ` · @${escapeHtml(project.author.github)}` : ''}</span>` : '';
-        return `<details class="aii-project-item" style="--project-color:${escapeHtml(level?.color || '#b98ed6')}"><summary><span class="aii-project-item-icon"><svg class="i"><use href="#${escapeHtml(level?.icon || 'i-briefcase')}"/></svg></span><span class="aii-project-item-main"><small>${escapeHtml(sources)}${project.status ? ` · ${escapeHtml(project.status)}` : ''}</small><b>${escapeHtml(project.title)}</b><em>${escapeHtml(project.tagline || project.summary || '')}</em></span><span class="aii-project-item-meta"><b>${stages.length} stages</b><small>~${escapeHtml(String(project.hours || '—'))}h · ${escapeHtml(langs.join(' · ') || 'No language')}</small></span><span class="aii-project-item-toggle">＋</span></summary><div class="aii-project-detail"><p class="aii-project-summary">${escapeHtml(project.summary || project.tagline || '')}</p>${project.youWillBuild ? `<section class="aii-project-outcome"><small>WHAT YOU WILL BUILD</small><p>${escapeHtml(project.youWillBuild)}</p></section>` : ''}${author ? `<div class="aii-project-byline">${author}</div>` : ''}<div class="aii-project-detail-grid">${useCases ? `<section><small>USEFUL FOR</small><ul>${useCases}</ul></section>` : ''}${prereqs ? `<section><small>PREREQUISITES</small><ul>${prereqs}</ul></section>` : ''}</div>${skills ? `<section class="aii-project-skills"><small>ENGINEERING SKILLS</small><div>${skills}</div></section>` : ''}${reasons.length ? `<section class="aii-project-language-notes"><small>WHY THESE LANGUAGES</small>${reasons.map(item => `<p><b>${escapeHtml(item.language)}</b> ${escapeHtml(item.why)}</p>`).join('')}</section>` : ''}<section class="aii-project-stages"><div class="aii-project-stages-head"><div><small>BUILD ROUTE</small><h4>Project stages</h4></div><span>${stages.length} steps</span></div><ol>${stageList}</ol></section>${demoCommand ? `<section class="aii-project-demo"><small>DEMO COMMAND · ${escapeHtml(project.demo.cwd || 'project root')}</small><code>${escapeHtml(demoCommand)}</code></section>` : ''}<div class="aii-project-footer"><span>${escapeHtml(project.id)}</span><a href="aii-curriculum.html">Open course lessons ↗</a></div></div></details>`;
+        return `<details class="aii-project-item" style="--project-color:${escapeHtml(level?.color || '#b98ed6')}"><summary><span class="aii-project-item-icon"><svg class="i"><use href="#${escapeHtml(level?.icon || 'i-briefcase')}"/></svg></span><span class="aii-project-item-main"><small>${escapeHtml(sources)}${project.status ? ` · ${escapeHtml(project.status)}` : ''}</small><b>${escapeHtml(project.title)}</b><em>${escapeHtml(project.tagline || project.summary || '')}</em></span><span class="aii-project-item-meta"><b>${stages.length} stages</b><small>~${escapeHtml(String(project.hours || '—'))}h · ${escapeHtml(langs.join(' · ') || 'No language')}</small></span><span class="aii-project-item-toggle">＋</span></summary><div class="aii-project-detail"><p class="aii-project-summary">${escapeHtml(project.summary || project.tagline || '')}</p>${project.youWillBuild ? `<section class="aii-project-outcome"><small>WHAT YOU WILL BUILD</small><p>${escapeHtml(project.youWillBuild)}</p></section>` : ''}${author ? `<div class="aii-project-byline">${author}</div>` : ''}<div class="aii-project-detail-grid">${useCases ? `<section><small>USEFUL FOR</small><ul>${useCases}</ul></section>` : ''}${prereqs ? `<section><small>PREREQUISITES</small><ul>${prereqs}</ul></section>` : ''}</div>${skills ? `<section class="aii-project-skills"><small>ENGINEERING SKILLS</small><div>${skills}</div></section>` : ''}${reasons.length ? `<section class="aii-project-language-notes"><small>WHY THESE LANGUAGES</small>${reasons.map(item => `<p><b>${escapeHtml(item.language)}</b> ${escapeHtml(item.why)}</p>`).join('')}</section>` : ''}<section class="aii-project-stages"><div class="aii-project-stages-head"><div><small>BUILD ROUTE</small><h4>Project stages</h4></div><span>${stages.length} steps</span></div><ol>${stageList}</ol></section>${demoCommand ? `<section class="aii-project-demo"><small>DEMO COMMAND · ${escapeHtml(project.demo.cwd || 'project root')}</small><code>${escapeHtml(demoCommand)}</code></section>` : ''}<div class="aii-project-footer"><span>${escapeHtml(project.id)}</span><a href="aii-curriculum">Open course lessons ↗</a></div></div></details>`;
       }).join('')}</div></section>`;
     }).join('');
     $('#projectResultCount').textContent = `Showing ${visible.length} of ${filtered.length} projects · ${app.projects.projects.length} bundled locally`;
@@ -704,10 +704,10 @@
           return;
         }
         const index = app.catalog?.lessonIndex.find(item => resolved === item.sourcePath || resolved.startsWith(`${item.sourcePath}/`) || item.sourcePath.startsWith(`${resolved}/`));
-        if (index) { window.location.href = `aii-curriculum.html?phase=${encodeURIComponent(index.phase)}&lesson=${encodeURIComponent(index.id)}`; }
+        if (index) { window.location.href = `aii-curriculum?phase=${encodeURIComponent(index.phase)}&lesson=${encodeURIComponent(index.id)}`; }
         else {
           const phase = app.catalog?.phases.find(item => resolved.startsWith(`phases/${item.id}`));
-          if (phase) window.location.href = `aii-curriculum.html?phase=${encodeURIComponent(phase.id)}`;
+          if (phase) window.location.href = `aii-curriculum?phase=${encodeURIComponent(phase.id)}`;
         }
         return;
       }
@@ -781,13 +781,13 @@
     const nav = $('#nav');
     if (!nav) return;
     const links = [
-      ['home','Home','i-home','#828fff','index.html'],
-      ['curriculum','Lesson Catalog','i-layers','#36b5a0','aii-curriculum.html'],
-      ['projects','Projects','i-briefcase','#d7a14b','aii-projects.html'],
-      ['learning-paths','Learning Paths','i-route','#b98ed6','aii-learning-paths.html'],
-      ['practice','Practice','i-code','#5ba6d7','aii-practice.html'],
-      ['mock-practice','Mock Practice','i-mic','#e4b849','aii-mock-practice.html'],
-      ['certifications','Certifications','i-trophy','#e87956','aii-certifications.html'],
+      ['home','Home','i-home','#828fff','./'],
+      ['curriculum','Lesson Catalog','i-layers','#36b5a0','aii-curriculum'],
+      ['projects','Projects','i-briefcase','#d7a14b','aii-projects'],
+      ['learning-paths','Learning Paths','i-route','#b98ed6','aii-learning-paths'],
+      ['practice','Practice','i-code','#5ba6d7','aii-practice'],
+      ['mock-practice','Mock Practice','i-mic','#e4b849','aii-mock-practice'],
+      ['certifications','Certifications','i-trophy','#e87956','aii-certifications'],
       ['skills','Skills','i-spark','#b98ed6'],
       ['manuals','Manuals','i-doc','#5ba6d7'],
       ['roadmap','Roadmap','i-route','#46b89d'],
@@ -795,7 +795,7 @@
       ['landscape','Landscape','i-compass','#e87956']
     ];
     const active = document.body.dataset.aiView;
-    const pathFor = view => view === 'home' ? 'index.html' : `aii-${view}.html`;
+    const pathFor = view => view === 'home' ? './' : `aii-${view}`;
     links.forEach(([view,label,icon,color,path]) => {
       path = path || pathFor(view);
       let a = [...nav.querySelectorAll('a')].find(item => item.getAttribute('href') === path);
